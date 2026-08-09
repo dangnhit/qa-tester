@@ -41,7 +41,7 @@ Minimal valid example:
         "kind": "user",
         "reference": "PLACEHOLDER: cite the source (ticket, doc, code, or conversation)"
       },
-      "normalizedText": "PLACEHOLDER: state one clear, testable requirement.",
+      "normalizedText": "PLACEHOLDER: the system must do one clear, testable thing.",
       "authority": "AUTHORITATIVE",
       "role": "PLACEHOLDER: the user role this requirement applies to",
       "rules": [],
@@ -52,6 +52,26 @@ Minimal valid example:
   ]
 }
 ```
+
+**`authority` is checked against the text, not merely declared.** `assertRequirementAuthorities`
+(`src/planning/authority.ts`) re-derives each statement's authority from its own
+`sourceProvenance.kind` and `normalizedText`, and refuses the whole ingest on `3` with
+`Requirement authority <declared> disagrees with provenance-derived <derived>` when the two differ.
+The derivation, in order:
+
+| Condition on the statement | Derived authority |
+| --- | --- |
+| any `conflictsWith` entry is itself `AUTHORITATIVE` | `CONFLICTING` |
+| `sourceProvenance.kind` is `code` | `INFERRED` |
+| `normalizedText` contains `may`, `might`, `could`, `perhaps`, `probably`, `guess`, `think`, `assume`, or `tentative` | `ASSUMED` |
+| `normalizedText` contains `must`, `shall`, `required`, `expected`, `should`, or `need(s) to` | `AUTHORITATIVE` |
+| otherwise | `ASSUMED` |
+
+Two consequences worth stating: a `code`-provenance statement can never be `AUTHORITATIVE` however
+it is worded, and a statement declared `AUTHORITATIVE` must carry a modal — hedged prose is
+`ASSUMED` even when the author is certain. This matters beyond the ingest, because only an
+`AUTHORITATIVE` requirement can earn coverage credit (see the release-gate note at the end of this
+document).
 
 ## test-plan
 

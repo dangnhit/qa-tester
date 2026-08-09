@@ -43,7 +43,7 @@ export const agentDraftSkeletons: Readonly<Record<AgentDraftType, Readonly<Recor
       {
         requirementId: "REQ-PLACEHOLDER-1",
         sourceProvenance: { kind: "user", reference: "PLACEHOLDER: cite the source (ticket, doc, code, or conversation)" },
-        normalizedText: "PLACEHOLDER: state one clear, testable requirement.",
+        normalizedText: "PLACEHOLDER: the system must do one clear, testable thing.",
         authority: "AUTHORITATIVE",
         role: "PLACEHOLDER: the user role this requirement applies to",
         rules: [],
