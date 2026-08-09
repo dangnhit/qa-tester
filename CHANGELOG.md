@@ -4,12 +4,50 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-What "breaking" means here is exactly what [v1.0 froze](README.md#what-v10-freezes): the named
+What "breaking" means here is exactly what [v1.0 froze](docs/compatibility.md): the named
 exports of `@gwinnguyen/qa-skills`, and the documented CLI commands, flags, and exit codes. The
 `dist/` layout, internal module boundaries, helper names, and artifact JSON beyond its published
 JSON Schema are implementation details and may change in a minor release.
 
 ## [Unreleased]
+
+### Fixed
+
+- **`qa-skill draft init --type requirement-analysis` produced a skeleton that could not be
+  registered.** Its placeholder `normalizedText` carried no modal verb, so
+  `assertRequirementAuthorities` re-derived `ASSUMED` and refused the declared `AUTHORITATIVE` with
+  `Requirement authority AUTHORITATIVE disagrees with provenance-derived ASSUMED`, exit `3`. Anyone
+  following the documented `draft init` → `workflow bootstrap` path hit it on the first command that
+  did real work. The placeholder now reads *"PLACEHOLDER: the system must do one clear, testable
+  thing."*, and the four skeletons now bootstrap unedited. No schema, flag, or exit code changed.
+
+### Added
+
+- The authority derivation table in
+  [`artifact-authoring.md`](skills/shared/references/artifact-authoring.md#requirement-analysis).
+  `authority` was always re-derived from `sourceProvenance.kind` and `normalizedText` rather than
+  taken on trust, and the refusal names neither input, so the rule was only discoverable by reading
+  `src/planning/authority.ts`.
+- [`docs/configuration.md`](docs/configuration.md) — the first documentation of `qa.config.yaml`'s
+  `headers` and `hooks` blocks, both of which the schema has always accepted. It states plainly that
+  no package-owned code path sends `headers` anywhere, and that hooks declared in config are not
+  executable through `workflow run`, which builds its registry with no runners.
+- [`docs/README.md`](docs/README.md) — a documentation index over the guides, the shipped references,
+  and the ADRs.
+
+### Changed
+
+- **The README is an entry point again.** It gained the install command it never had
+  (`npm install --save-dev @gwinnguyen/qa-skills`), a `git clone` for the checkout path it referred to,
+  one consistent way to invoke the bin, and a six-step quickstart that was run end to end from a clean
+  install — every output in it is the real one. Its three long operational essays moved out intact to
+  [`docs/ci-export.md`](docs/ci-export.md), [`docs/execution-lanes.md`](docs/execution-lanes.md), and
+  [`docs/compatibility.md`](docs/compatibility.md), each summarized in place with a link.
+- The CI recipe calls `./node_modules/.bin/qa-skill` rather than `npx qa-skill`, which contradicted
+  the warning three sections above it. A bare `npx` falls back to the registry when the local install
+  is missing, which is the one thing a pinned QA gate must not do.
+- Source citations of the form `file.ts:39-41` are gone from the README; three of the four had already
+  drifted to the wrong lines. The prose names the function or file instead.
 
 ## [1.0.2] — 2026-08-07
 
