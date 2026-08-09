@@ -221,8 +221,8 @@ record and both may arm the pause, but the residual subtraction is a `regression
 `execute` or `full` run waits for a batch and then drives its **whole** selection anyway
 (`src/operations/run-workflow.ts`). Passing `--observed-execution` to them buys the wait, not a smaller
 drive. See [Filtered runs over both
-lanes](../../../README.md#filtered-runs-over-both-lanes) in the README for the full flow and this
-distinction in more detail.
+lanes](https://github.com/dangnhit/qa-tester/blob/main/docs/execution-lanes.md#filtered-runs-over-both-lanes)
+for the full flow and this distinction in more detail.
 
 ## `workflow scaffold`'s optional inputs, and what refuses each one
 
@@ -296,7 +296,7 @@ This is a different axis from the *installed skill manifest*'s own version, whic
 v1.0 report: `qa-skill skills verify` (and `uninstall`/`update`, which share its detection) names a
 manifest whose own `runtimeRange` differs from what this build verifies `runtime-incompatible` rather
 than raising an internal error (for example, one written by a pre-1.0 install) — see
-[What v1.0 freezes](../../../README.md#what-v10-freezes) in the README for the exact `reason` text and
+[What v1.0 freezes](https://github.com/dangnhit/qa-tester/blob/main/docs/compatibility.md) for the exact `reason` text and
 why `skills update --force`, not `skills install`, is the only remedy it names. That is a diagnosis, not
 a migration: it identifies a stale binding and can rewrite it, and it carries forward none of a run's
 artifacts, which remain exactly as unmigratable as described above.
@@ -563,6 +563,6 @@ qa-skill export --root <path> --run-id <id> --format sarif --out qa.sarif
 ```
 
 Both calls succeed or refuse identically for the same run — the only difference is the file each
-renders. See [Consuming the gate in CI](../../../README.md#consuming-the-gate-in-ci) in the README for
+renders. See [Consuming the gate in CI](https://github.com/dangnhit/qa-tester/blob/main/docs/ci-export.md) for
 the sidecar's contents, the reduced-projection behavior under a protected environment, and why a SARIF
 result can carry no `locations`.

@@ -54,14 +54,17 @@ describe("portable QA skill bundle", () => {
    */
   it("documents lane 2 against the exported constants rather than from memory", async () => {
     const reference = await readFile(resolve(root, "shared", "references", "observed-execution.md"), "utf8");
-    const readme = await readFile(resolve(process.cwd(), "README.md"), "utf8");
+    // `docs/execution-lanes.md` is where the README's lane-2 material moved when the README was cut
+    // down to an entry point; it is the document a spec author is now sent to, so it inherits the
+    // README's place in this pin. The README keeps only the two-lane summary, which names no surface.
+    const lanes = await readFile(resolve(process.cwd(), "docs", "execution-lanes.md"), "utf8");
     // Every agent-facing document that enumerates Execution Surfaces. Landing lane 2 made two of them
     // false at once — they still called all five "surfaces no executor covers" — so the surface list
     // is pinned wherever it is written, not only where lane 2 is introduced. A sixth surface, or a
     // surface leaving `observedEntrySurfaces`, now reddens every document that names the set.
     const surfaceDocuments = {
       "observed-execution.md": reference,
-      "README.md": readme,
+      "docs/execution-lanes.md": lanes,
       "browser-test-executor/SKILL.md": await readFile(resolve(root, "browser-test-executor", "SKILL.md"), "utf8"),
       "recovery.md": await readFile(resolve(root, "shared", "references", "recovery.md"), "utf8"),
       "artifact-authoring.md": await readFile(resolve(root, "shared", "references", "artifact-authoring.md"), "utf8"),
@@ -70,7 +73,7 @@ describe("portable QA skill bundle", () => {
       for (const surface of observedEntrySurfaces) expect(document, `${name} omits ${surface}`).toContain(`\`${surface}\``);
     }
 
-    for (const document of [reference, readme]) {
+    for (const document of [reference, lanes]) {
       expect(document).toContain("qa-skill execute playwright");
       expect(document).toContain("[qa:<testCaseId>/<revisionId>/<instanceId>@<surface>]");
       for (const surface of observedEntrySurfaces) expect(document).toContain(`\`${surface}\``);
