@@ -11,6 +11,12 @@ JSON Schema are implementation details and may change in a minor release.
 
 ## [Unreleased]
 
+## [1.0.3] — 2026-08-10
+
+This release exists to get a usable README onto the registry. npm renders the README from the
+published tarball and offers no way to update it separately, so the 1.0.2 listing kept pointing at a
+version of the document that never told a reader how to install the package.
+
 ### Fixed
 
 - **`qa-skill draft init --type requirement-analysis` produced a skeleton that could not be
@@ -122,7 +128,8 @@ the Codex user-scope shim lands, and the `sharp` bump — and both are noted in 
 
 First stable release; the public contract described above is frozen for the whole `1.x` range.
 
-[Unreleased]: https://github.com/dangnhit/qa-tester/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/dangnhit/qa-tester/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/dangnhit/qa-tester/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/dangnhit/qa-tester/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/dangnhit/qa-tester/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dangnhit/qa-tester/releases/tag/v1.0.0

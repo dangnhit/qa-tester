@@ -59,7 +59,7 @@ binary nobody pinned:
 ```
 
 ```json
-{"executable":"/path/to/project/node_modules/.bin/qa-skill","version":"1.0.2","range":">=1.0.0 <2.0.0","compatible":true}
+{"executable":"/path/to/project/node_modules/.bin/qa-skill","version":"1.0.3","range":">=1.0.0 <2.0.0","compatible":true}
 ```
 
 **Do not invoke QA Skills through a bare `npx qa-skill`.** With no local install present, `npx` falls
@@ -108,7 +108,7 @@ Every run is bound to an Environment Profile. The minimal valid one:
 {
   "artifactType": "environment-profile",
   "schemaVersion": "1.0.0",
-  "producerVersion": "1.0.2",
+  "producerVersion": "1.0.3",
   "environmentProfileId": "ENV-LOCAL-1",
   "name": "Local development",
   "classification": "local",
